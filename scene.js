@@ -1111,6 +1111,7 @@ export function createStoryEngine(canvas, contactCanvas) {
 
     const { width: worldW, height: worldH } = getWorldSizeAtZ(0);
     const isTablet = window.innerWidth <= 1024;
+    const isMobile = window.innerWidth <= 640;
     const s = state.sceneName;
     const p = state.sceneProgress;
 
@@ -1132,9 +1133,10 @@ export function createStoryEngine(canvas, contactCanvas) {
         if (s === 'hero') {
           const hs = heroSeeds[i];
           const a = hs.angle + t * hs.speed + p * 2.2;
+          const heroSpread = isMobile ? worldW / 8.8 : worldW / 12.5;
           c.targetPos.set(
-            Math.cos(a) * hs.radius * (worldW / 12.5),
-            hs.y + Math.sin(t * 0.4 + i) * 0.35 + p * 2.2,
+            Math.cos(a) * hs.radius * heroSpread,
+            hs.y * (isMobile ? 0.82 : 1) + Math.sin(t * 0.4 + i) * 0.35 + p * 2.2,
             hs.z + Math.sin(a * 0.7) * 1.4
           );
           c.targetRot.set(
@@ -1142,7 +1144,7 @@ export function createStoryEngine(canvas, contactCanvas) {
             Math.sin(a * 0.65 + hs.tilt) * 0.42,
             Math.cos(t * 0.3 + i) * 0.18
           );
-          c.targetScale = 0.84 + (i % 3) * 0.12;
+          c.targetScale = (isMobile ? 0.56 : 0.84) + (i % 3) * (isMobile ? 0.08 : 0.12);
           c.targetOpacity = 1.0 - Math.max(0, (p - 0.78) * 4.5);
           c.targetDisp = 0.36 + Math.abs(Math.sin(a)) * 0.32;
         } else if (s === 'library') {
@@ -1151,15 +1153,19 @@ export function createStoryEngine(canvas, contactCanvas) {
           const rows = 6;
           const col = i % cols;
           const row = Math.floor(i / cols);
-          const spacingY = 1.95;
+          const spacingY = isMobile ? 1.55 : 1.95;
           const spanY = rows * spacingY;
           const travel = t * 0.55 + p * 6.0;
           const rawY = ((row * spacingY + travel) % spanY + spanY) % spanY - spanY * 0.5;
-          const baseX = isTablet ? (col - 1.0) * 1.85 : -worldW * 0.20 + (col - 1.0) * 1.72;
-          const baseY = isTablet ? worldH * 0.14 + rawY : rawY;
-          c.targetPos.set(baseX + rawY * 0.16, baseY, -0.8 + col * 0.18);
+          const baseX = isMobile
+            ? (col - 1.0) * 1.42
+            : isTablet
+            ? (col - 1.0) * 1.85
+            : -worldW * 0.20 + (col - 1.0) * 1.72;
+          const baseY = isMobile ? worldH * 0.22 + rawY : isTablet ? worldH * 0.14 + rawY : rawY;
+          c.targetPos.set(baseX + rawY * 0.14, baseY, -0.8 + col * 0.18);
           c.targetRot.set(-0.24, 0.22, -0.26);
-          c.targetScale = isTablet ? 0.98 : 1.08;
+          c.targetScale = isMobile ? 0.72 : isTablet ? 0.98 : 1.08;
           c.targetOpacity = 1.0;
           c.targetDisp = 0.14;
         } else if (s === 'categories') {
@@ -1177,8 +1183,9 @@ export function createStoryEngine(canvas, contactCanvas) {
 
           const poseA = getCategoryPose(idxA, i, count, t);
           const poseB = getCategoryPose(idxB, i, count, t);
-          const fieldX = isTablet ? worldW * 0.22 : worldW * 0.19;
-          const fieldY = isTablet ? 0 : 0.04;
+          const fieldX = isMobile ? 0 : isTablet ? worldW * 0.22 : worldW * 0.19;
+          const fieldY = isMobile ? worldH * 0.18 : isTablet ? 0 : 0.04;
+          const mobScale = isMobile ? 0.52 : 1;
 
           const [pA, sA] = CATEGORY_SPOTLIGHT[idxA];
           const [pB, sB] = CATEGORY_SPOTLIGHT[idxB];
@@ -1186,20 +1193,20 @@ export function createStoryEngine(canvas, contactCanvas) {
           const secondaryW = (i === sA ? (1 - smoothBlend) : 0) + (i === sB ? smoothBlend : 0);
           const spotlightW = Math.min(1, primaryW + secondaryW);
 
-          const baseX = fieldX + THREE.MathUtils.lerp(poseA.x, poseB.x, smoothBlend);
-          const baseY = fieldY + THREE.MathUtils.lerp(poseA.y, poseB.y, smoothBlend);
+          const baseX = fieldX + THREE.MathUtils.lerp(poseA.x, poseB.x, smoothBlend) * mobScale;
+          const baseY = fieldY + THREE.MathUtils.lerp(poseA.y, poseB.y, smoothBlend) * mobScale;
           const baseZ = THREE.MathUtils.lerp(poseA.z, poseB.z, smoothBlend) - 1.15 * (1 - spotlightW);
-          const baseSc = THREE.MathUtils.lerp(poseA.sc, poseB.sc, smoothBlend) * (1 - 0.22 * (1 - spotlightW));
+          const baseSc = THREE.MathUtils.lerp(poseA.sc, poseB.sc, smoothBlend) * mobScale * (1 - 0.22 * (1 - spotlightW));
 
-          const targetPriX = fieldX - (isTablet ? 0.25 : 0.35);
-          const targetPriY = 0.08 + Math.sin(t * 0.8) * 0.06;
-          const targetPriZ = 2.65;
-          const targetPriSc = isTablet ? 1.56 : 1.88;
+          const targetPriX = isMobile ? -0.22 : fieldX - (isTablet ? 0.25 : 0.35);
+          const targetPriY = (isMobile ? fieldY : 0.08) + Math.sin(t * 0.8) * 0.05;
+          const targetPriZ = isMobile ? 2.1 : 2.65;
+          const targetPriSc = isMobile ? 0.96 : isTablet ? 1.56 : 1.88;
 
-          const targetSecX = fieldX + (isTablet ? 1.35 : 1.85);
-          const targetSecY = -0.45 + Math.cos(t * 0.7) * 0.06;
-          const targetSecZ = 1.45;
-          const targetSecSc = isTablet ? 0.96 : 1.14;
+          const targetSecX = isMobile ? 0.82 : fieldX + (isTablet ? 1.35 : 1.85);
+          const targetSecY = (isMobile ? fieldY - 0.16 : -0.45) + Math.cos(t * 0.7) * 0.05;
+          const targetSecZ = isMobile ? 1.1 : 1.45;
+          const targetSecSc = isMobile ? 0.62 : isTablet ? 0.96 : 1.14;
 
           const fx = primaryW > 0.01 ? targetPriX : secondaryW > 0.01 ? targetSecX : baseX;
           const fy = primaryW > 0.01 ? targetPriY : secondaryW > 0.01 ? targetSecY : baseY;
@@ -1230,9 +1237,9 @@ export function createStoryEngine(canvas, contactCanvas) {
           }
           const spread = i - 4;
           const fan = 0.075 + p * 0.065;
-          c.targetPos.set(spread * 0.08, spread * 0.02, i * 0.06);
+          c.targetPos.set(spread * (isMobile ? 0.05 : 0.08), spread * 0.02, i * 0.06);
           c.targetRot.set(0, 0, -spread * fan + Math.sin(t * 0.5 + i * 0.2) * 0.03);
-          c.targetScale = isTablet ? 1.25 : 1.45;
+          c.targetScale = isMobile ? 0.86 : isTablet ? 1.25 : 1.45;
           c.targetOpacity = 1;
           c.targetDisp = 0.05;
         } else if (s === 'export') {
@@ -1418,14 +1425,14 @@ export function createStoryEngine(canvas, contactCanvas) {
     }
 
     if (phonePivot.visible) {
-      phonePivot.position.set(0, isTablet ? 0.05 : -0.1, 0);
+      phonePivot.position.set(0, isMobile ? 0.16 : isTablet ? 0.05 : -0.1, 0);
       const targetRotY = -0.32 + p * 1.55 + Math.sin(t * 0.6) * 0.12 + pointer.x * 0.18;
       const targetRotX = 0.06 * Math.sin(t * 0.5) - pointer.y * 0.12;
       const phk = 1 - Math.exp(-dt * 8);
       phonePivot.rotation.x += (targetRotX - phonePivot.rotation.x) * phk;
       phonePivot.rotation.y += (targetRotY - phonePivot.rotation.y) * phk;
       phonePivot.rotation.z = -0.04;
-      const phScale = isTablet ? 0.86 : 1.02;
+      const phScale = isMobile ? 0.68 : isTablet ? 0.86 : 1.02;
       phonePivot.scale.setScalar(phScale);
 
       if (phoneScreenMat) {

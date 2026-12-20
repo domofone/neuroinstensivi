@@ -185,6 +185,44 @@ h1, h2,
   }
 }
 
+.pricing__plans[data-v-26c880b4] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  max-width: 64rem;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.pricing__plan[data-v-26c880b4],
+.pricing__body[data-v-26c880b4],
+.pricing__features[data-v-26c880b4] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.price-roll__figure[data-v-204c423f],
+.price-roll__digit[data-v-204c423f] {
+  height: 1em !important;
+  line-height: 1 !important;
+  flex: none !important;
+}
+
+.price-roll__digit[data-v-204c423f] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (width <= 860px) {
+  .pricing__plans[data-v-26c880b4] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.pricing[data-v-26c880b4] {
+  scroll-margin-top: 5rem;
+  overflow-x: clip !important;
+}
+
 .pricing__title[data-v-26c880b4],
 .start__title[data-v-edc3f623] {
   font-size: clamp(2.1rem, 4.3vw, 4.4rem) !important;
@@ -1025,5 +1063,243 @@ section.is-on [data-reveal="text"].is-text-reveal,
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
+  }
+}
+
+/* Comprehensive Mobile Adaptation (<= 640px portrait, e.g. 390x844) */
+@media (width <= 640px) {
+  html, body, #__nuxt, .home {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  .app-nav__bar[data-v-a799f99b] {
+    padding: 0.45rem 0.75rem !important;
+  }
+  .app-nav__sign-in[data-v-a799f99b] {
+    display: none !important;
+  }
+  .brand-nav-domofone-img--mark {
+    height: 1.45rem !important;
+  }
+  .app-nav__right[data-v-a799f99b] {
+    gap: 0.45rem !important;
+  }
+  .app-nav__right .app-button--m .app-button__content {
+    padding: 0.45rem 0.85rem !important;
+  }
+  .app-nav__right .app-button--m .app-button__label {
+    font-size: 0.78rem !important;
+  }
+
+  .hero__container[data-v-321f34ea] {
+    padding-top: 5.25rem !important;
+    padding-bottom: 1.5rem !important;
+    overflow-x: clip !important;
+  }
+  .hero__title[data-v-321f34ea] {
+    font-size: clamp(1.62rem, 7.6vw, 2.25rem) !important;
+    line-height: 1.02 !important;
+    max-width: 100% !important;
+  }
+  .hero__title-group-2[data-v-321f34ea] {
+    max-width: 100% !important;
+    width: auto !important;
+  }
+  .hero__brands {
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+  }
+  .hero__brand-chip {
+    height: 1.85rem;
+    padding: 0.18rem 0.52rem;
+  }
+  .hero__brand-chip img {
+    height: 1.2rem;
+  }
+  .hero__text[data-v-321f34ea] {
+    font-size: 0.86rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .library__container[data-v-d4641817] {
+    padding-top: 5.25rem !important;
+  }
+  .library__title[data-v-d4641817] {
+    font-size: clamp(1.65rem, 7.6vw, 2.2rem) !important;
+  }
+
+  .categories__body[data-v-dbfd8d2e] {
+    padding-top: 4.5rem !important;
+  }
+  .categories__list[data-v-dbfd8d2e] {
+    height: auto !important;
+    max-height: 45svh !important;
+    margin-top: 0.5rem !important;
+  }
+  .categories__name[data-v-dbfd8d2e],
+  .categories__arrow[data-v-dbfd8d2e] {
+    font-size: clamp(1.22rem, 5.4vw, 1.68rem) !important;
+    line-height: 1.12 !important;
+  }
+  .categories__items[data-v-dbfd8d2e] {
+    gap: 0.55rem !important;
+  }
+
+  .shortcut__title[data-v-d0b20763] {
+    font-size: clamp(1.95rem, 8.8vw, 2.85rem) !important;
+  }
+
+  .customization[data-v-b1e0881b] {
+    padding-top: 5.15rem !important;
+  }
+  .customization__name[data-v-b1e0881b] {
+    font-size: clamp(1.3rem, 5.8vw, 1.75rem) !important;
+  }
+  .customization__step[data-v-b1e0881b] {
+    padding: 0.7rem 0.25rem !important;
+  }
+  .customization__more[data-v-b1e0881b] {
+    font-size: clamp(1.2rem, 5.4vw, 1.75rem) !important;
+    bottom: 1.75rem !important;
+  }
+
+  /* Agents / Roadmap compact 2x2 grid + unobstructed bottom infographic */
+  .agents__title[data-v-de13d765] {
+    top: 4.85rem !important;
+    font-size: clamp(1.5rem, 6.8vw, 2.05rem) !important;
+  }
+  .agents__roadmap {
+    top: 8.15rem !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.42rem !important;
+  }
+  .agents__milestone {
+    padding: 0.52rem 0.65rem !important;
+    border-radius: 0.75rem !important;
+  }
+  .agents__m-date {
+    font-size: 0.62rem !important;
+  }
+  .agents__m-title {
+    font-size: 0.76rem !important;
+    line-height: 1.15 !important;
+  }
+  .agents__m-desc {
+    font-size: 0.67rem !important;
+    line-height: 1.2 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .agents__grown[data-v-de13d765] {
+    bottom: 1rem !important;
+    height: min(14.5rem, 30svh) !important;
+  }
+
+  .devices__title[data-v-92caa201] {
+    top: 4.85rem !important;
+    font-size: clamp(1.6rem, 7.2vw, 2.2rem) !important;
+  }
+  .devices__copy[data-v-92caa201] {
+    bottom: 1.25rem !important;
+  }
+  .devices__text[data-v-92caa201] {
+    font-size: 0.85rem !important;
+  }
+
+  /* Export / Partner applications clean mobile stack */
+  .export__words[data-v-a78e4a07] {
+    padding-top: 4.85rem !important;
+    padding-bottom: 14.75rem !important;
+    gap: 0.65rem !important;
+    justify-content: flex-start !important;
+  }
+  .export__title[data-v-a78e4a07] {
+    font-size: clamp(1.42rem, 6.4vw, 1.95rem) !important;
+  }
+  .export__lower[data-v-a78e4a07] {
+    gap: 0.65rem !important;
+  }
+  .export__controls[data-v-a78e4a07] {
+    gap: 0.4rem !important;
+  }
+  .export__controls .app-switch__option {
+    padding: 0.4rem 0.62rem !important;
+    font-size: 0.74rem !important;
+  }
+  .export__case-card {
+    padding: 0.78rem 0.92rem !important;
+    gap: 0.48rem !important;
+    border-radius: 0.95rem !important;
+  }
+  .export__case-badge {
+    font-size: 0.65rem !important;
+    padding: 0.22rem 0.58rem !important;
+  }
+  .export__case-track {
+    font-size: 0.72rem !important;
+  }
+  .export__case-prompt {
+    font-size: 0.82rem !important;
+    line-height: 1.28 !important;
+  }
+  .export__rule-pill {
+    font-size: 0.66rem !important;
+    padding: 0.18rem 0.42rem !important;
+  }
+  .export__case-note {
+    font-size: 0.7rem !important;
+  }
+  .export__apply-link {
+    font-size: 0.76rem !important;
+    padding: 0.38rem 0.8rem !important;
+  }
+  .export__formats[data-v-a78e4a07] {
+    bottom: 0.85rem !important;
+    height: 12.75rem !important;
+    max-height: 12.75rem !important;
+  }
+  .export__partner-plaque {
+    bottom: 0.55rem !important;
+    padding: 0.38rem 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+  .export__partner-plaque img {
+    height: 1.55rem !important;
+  }
+  .export__partner-plaque span {
+    font-size: 0.66rem !important;
+  }
+
+  .pricing[data-v-26c880b4] {
+    padding-top: 5.75rem !important;
+  }
+  .pricing__title[data-v-26c880b4],
+  .start__title[data-v-edc3f623] {
+    font-size: clamp(1.55rem, 7.2vw, 2.15rem) !important;
+  }
+  .pricing__claim[data-v-26c880b4] {
+    font-size: clamp(1.32rem, 6vw, 1.75rem) !important;
+  }
+  .pricing__feature[data-v-26c880b4] {
+    height: auto !important;
+    min-height: 2.5rem !important;
+    padding: 0.55rem 0 !important;
+    white-space: normal !important;
+    font-size: 0.88rem !important;
+    line-height: 1.32 !important;
+  }
+  .pricing__note[data-v-26c880b4],
+  .pricing__note .text-roll__line[data-v-c2ca0c33] {
+    white-space: normal !important;
+    font-size: 0.86rem !important;
+  }
+  .pricing__note.text-roll[data-v-c2ca0c33] {
+    clip-path: none !important;
+  }
+  .app-footer__domofone-lockup {
+    gap: 0.85rem;
   }
 }

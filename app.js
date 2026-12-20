@@ -1,4 +1,4 @@
-import { createStoryEngine, initLogoCarousel } from './scene.js?v=16';
+import { createStoryEngine, initLogoCarousel } from './scene.js?v=18';
 
 // ---------- 1. Preloader ----------
 function runPreloader() {
@@ -823,7 +823,7 @@ function initApp() {
 
     // Scene 4: Shortcut
     if (activeName === 'shortcut' && shortcutRide) {
-      const span = Math.max(window.innerWidth * 0.85, 960);
+      const span = window.innerWidth <= 640 ? window.innerWidth * 0.52 : Math.max(window.innerWidth * 0.85, 960);
       const targetX = (0.35 - localP * 0.78) * span;
       smoothShortcutX += (targetX - smoothShortcutX) * dk;
       shortcutRide.style.transform = `translateX(${smoothShortcutX.toFixed(1)}px)`;
