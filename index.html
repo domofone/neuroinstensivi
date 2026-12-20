@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ru" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>НейроИнтенсивы — образовательные буткемпы DomoFone · домофонъ.рф</title>
+  <meta name="description" content="Проект «НейроИнтенсивы» объединения DomoFone (домофонъ.рф): образовательные буткемпы и творческая лаборатория для молодёжи в сфере креативных медиа и нейросетей.">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta property="og:site_name" content="DomoFone · НейроИнтенсивы">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="НейроИнтенсивы — образовательные буткемпы DomoFone">
+  <meta property="og:description" content="Креативные медиа, нейросети и командная работа над собственными проектами. Черняховск и Калининградская область, 2026–2027.">
+  <meta property="og:url" content="https://домофонъ.рф/">
+  <meta property="og:image" content="./assets/tg-15-offseason-poster.jpg">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" as="font" href="./fonts/Unbounded-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/GolosText-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./consent.css?v=16">
+  <link rel="stylesheet" href="./extra.css?v=16">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Preloader with inverted DomoFone geometric logo on light background -->
+  <div class="app-loader" role="progressbar" aria-label="Загрузка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="app-loader__ground"></div>
+    <div class="app-loader__mark" aria-hidden="true">
+      <img src="./assets/logo-domofone-inverted.png" alt="DOMOFONE" class="app-loader__domofone">
+    </div>
+    <div class="app-loader__count" aria-hidden="true"><span class="app-loader__digit">0</span></div>
+  </div>
+
+  <div id="__nuxt">
+    <!-- Floating Glassmorphic Navbar -->
+    <header class="app-nav app-nav--active" data-v-a799f99b="">
+      <div class="app-nav__bar" data-v-a799f99b="">
+        <a aria-current="page" href="#top" class="router-link-active router-link-exact-active app-nav__logo" aria-label="DomoFone — НейроИнтенсивы, наверх" data-v-a799f99b="">
+          <span class="brand-nav-lockup app-nav__lockup" data-v-a799f99b="">
+            <img class="brand-nav-domofone-img" src="./assets/logo-domofone-inverted.png" alt="DOMOFONE">
+            <img class="brand-nav-neuro" src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы">
+          </span>
+          <img class="brand-nav-domofone-img brand-nav-domofone-img--mark app-nav__mark" src="./assets/logo-domofone-inverted.png" alt="DOMOFONE" data-v-a799f99b="">
+        </a>
+
+        <nav class="app-nav__links" aria-label="Разделы" data-v-a799f99b="">
+          <a href="#library" class="app-link app-link--roll app-nav__link" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Направления</span></span>
+          </a>
+          <a href="#how-it-works" class="app-link app-link--roll app-nav__link" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Модель</span></span>
+          </a>
+          <a href="#mcp" class="app-link app-link--roll app-nav__link" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">План</span></span>
+          </a>
+          <a href="#pricing" class="app-link app-link--roll app-nav__link" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Участие</span></span>
+          </a>
+          <a href="#contact" class="app-link app-link--roll app-nav__link" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Контакты</span></span>
+          </a>
+        </nav>
+
+        <div class="app-nav__right" data-v-a799f99b="">
+          <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-link app-link--roll app-nav__sign-in" data-v-a799f99b="" data-v-50f980ac="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">домофонъ.рф</span></span>
+          </a>
+          <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--m" data-v-a799f99b="" data-v-db62c44e="">
+            <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+            <span class="app-button__frame" data-v-db62c44e="">
+              <span class="app-button__content" data-v-db62c44e="">
+                <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span>
+                <span class="app-button__label" data-v-db62c44e="">Подать заявку</span>
+                <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span>
+              </span>
+            </span>
+          </a>
+          <button type="button" class="app-menu-button app-nav__menu-button" aria-expanded="false" aria-label="Меню" data-v-a799f99b="" data-v-48e754eb="">
+            <span class="app-menu-button__bar" aria-hidden="true" data-v-48e754eb=""></span>
+            <span class="app-menu-button__bar" aria-hidden="true" data-v-48e754eb=""></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tablet / Mobile Dropdown Menu -->
+      <div class="app-menu" hidden data-v-4bed7237="" data-v-a799f99b="">
+        <div class="app-menu__scrim" aria-hidden="true" data-v-4bed7237=""></div>
+        <nav class="app-menu__panel" aria-label="Разделы" data-v-4bed7237="">
+          <ul class="app-menu__links" data-v-4bed7237="">
+            <li data-v-4bed7237=""><a href="#library" class="app-link app-link--roll app-menu__link" data-v-50f980ac="" data-v-4bed7237=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Направления</span></span></a></li>
+            <li data-v-4bed7237=""><a href="#how-it-works" class="app-link app-link--roll app-menu__link" data-v-50f980ac="" data-v-4bed7237=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Модель</span></span></a></li>
+            <li data-v-4bed7237=""><a href="#mcp" class="app-link app-link--roll app-menu__link" data-v-50f980ac="" data-v-4bed7237=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">План</span></span></a></li>
+            <li data-v-4bed7237=""><a href="#pricing" class="app-link app-link--roll app-menu__link" data-v-50f980ac="" data-v-4bed7237=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Участие</span></span></a></li>
+            <li data-v-4bed7237=""><a href="#contact" class="app-link app-link--roll app-menu__link" data-v-50f980ac="" data-v-4bed7237=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Контакты</span></span></a></li>
+          </ul>
+          <hr class="app-menu__rule" data-v-4bed7237="">
+          <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-link app-link--roll app-menu__link app-menu__sign-in" data-v-50f980ac="" data-v-4bed7237="">
+            <span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">домофонъ.рф</span></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Right-Edge Interactive Scroll Ruler -->
+    <div class="scroll-ruler" aria-hidden="true" data-v-733eba8e="">
+      <canvas class="scroll-ruler__canvas" data-v-733eba8e=""></canvas>
+    </div>
+
+    <!-- Cookie Consent Pill & Info Dialog -->
+    <div class="app-consent" data-v-d611797d="">
+      <div class="app-consent__skin" aria-hidden="true" data-v-d611797d=""></div>
+      <section class="app-consent__bar is-visible" aria-label="Уведомление" data-v-d611797d="">
+        <p class="app-consent__message" data-v-d611797d="">Использовать аналитические cookie?</p>
+        <div class="app-consent__choice" data-v-d611797d="">
+          <button type="button" class="app-consent__link" aria-haspopup="dialog" data-consent-manage data-v-d611797d="">Настроить</button>
+          <div class="app-consent__buttons" data-v-d611797d="">
+            <button type="button" class="app-button app-button--primary app-button--s app-button--plain" data-consent-reject data-v-db62c44e="" data-v-d611797d="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__label" data-v-db62c44e="">Отклонить</span></span></span>
+            </button>
+            <button type="button" class="app-button app-button--primary app-button--s app-button--plain" data-consent-accept data-v-db62c44e="" data-v-d611797d="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__label" data-v-db62c44e="">Принять</span></span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-consent__panel" role="dialog" aria-labelledby="app-consent-title" inert data-v-d611797d="">
+        <div class="app-consent__scroll is-ruled" data-lenis-prevent="" data-v-d611797d="">
+          <div class="app-consent__head" data-v-d611797d="">
+            <h2 id="app-consent-title" class="app-consent__title" tabindex="-1" data-v-d611797d="">Файлы cookie</h2>
+            <button type="button" class="app-consent__link" data-consent-hide data-v-d611797d="">Скрыть</button>
+          </div>
+          <p class="app-consent__text" data-v-d611797d="">Настройки приватности для страницы проекта «НейроИнтенсивы» объединения DomoFone (домофонъ.рф). Изменить выбор можно в любой момент внизу страницы.</p>
+          <div class="app-consent__group" data-v-d611797d="">
+            <div class="app-consent__group-head" data-v-d611797d="">
+              <span class="app-consent__name" data-v-d611797d="">Необходимые</span>
+              <span class="app-consent__state" data-v-d611797d="">Всегда включены</span>
+            </div>
+            <p class="app-consent__text" data-v-d611797d="">Сохраняют ваш выбор настроек и обеспечивают корректную работу интерфейса.</p>
+            <button type="button" class="app-consent__link" aria-controls="app-consent-necessary" aria-expanded="false" data-consent-toggle-list data-v-d611797d="">Показать детали</button>
+            <div id="app-consent-necessary" class="app-consent__cookies" inert data-v-d611797d="">
+              <dl class="app-consent__list" data-v-d611797d="">
+                <div class="app-consent__row" data-v-d611797d=""><dt class="app-consent__cookie" data-v-d611797d="">domofone_consent</dt><dd class="app-consent__what" data-v-d611797d="">Запоминает ваш выбор</dd><dd class="app-consent__long" data-v-d611797d="">6 месяцев</dd></div>
+              </dl>
+            </div>
+          </div>
+          <hr class="app-consent__hairline" data-v-d611797d="">
+          <div class="app-consent__group" data-v-d611797d="">
+            <div class="app-consent__group-head" data-v-d611797d="">
+              <span class="app-consent__name" data-v-d611797d="">Аналитика</span>
+              <button type="button" role="switch" class="app-toggle" aria-checked="false" aria-label="Аналитика" data-consent-switch data-v-880c17fc="" data-v-d611797d="">
+                <span class="app-toggle__fill" aria-hidden="true" data-v-880c17fc=""></span>
+                <span class="app-toggle__knob" aria-hidden="true" data-v-880c17fc=""></span>
+              </button>
+            </div>
+            <p class="app-consent__text" data-v-d611797d="">Помогают оценивать интерес к направлениям и этапам программы «НейроИнтенсивы».</p>
+            <button type="button" class="app-consent__link" aria-controls="app-consent-analytics" aria-expanded="false" data-consent-toggle-list data-v-d611797d="">Показать детали</button>
+            <div id="app-consent-analytics" class="app-consent__cookies" inert data-v-d611797d="">
+              <dl class="app-consent__list" data-v-d611797d="">
+                <div class="app-consent__row" data-v-d611797d=""><dt class="app-consent__cookie" data-v-d611797d="">_ym_uid</dt><dd class="app-consent__what" data-v-d611797d="">Статистика посещений</dd><dd class="app-consent__long" data-v-d611797d="">6 месяцев</dd></div>
+              </dl>
+            </div>
+          </div>
+          <hr class="app-consent__hairline" data-v-d611797d="">
+          <div class="app-consent__actions" data-v-d611797d="">
+            <button type="button" class="app-button app-button--secondary app-button--m app-button--plain app-consent__save" data-consent-save data-v-db62c44e="" data-v-d611797d="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__label" data-v-db62c44e="">Сохранить выбор</span></span></span>
+            </button>
+            <div class="app-consent__buttons" data-v-d611797d="">
+              <button type="button" class="app-button app-button--primary app-button--m app-button--plain app-consent__all" data-consent-reject data-v-db62c44e="" data-v-d611797d="">
+                <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+                <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__label" data-v-db62c44e="">Отклонить</span></span></span>
+              </button>
+              <button type="button" class="app-button app-button--primary app-button--m app-button--plain app-consent__all" data-consent-accept data-v-db62c44e="" data-v-d611797d="">
+                <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+                <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__label" data-v-db62c44e="">Принять все</span></span></span>
+              </button>
+            </div>
+          </div>
+          <div class="app-consent__policies" data-v-d611797d="">
+            <a href="https://нейроинтенсивы.домофонъ.рф/данные" target="_blank" rel="noopener noreferrer" class="app-consent__policy" data-v-d611797d="">Политика конфиденциальности</a>
+            <a href="https://домофонъ.рф" target="_blank" rel="noopener noreferrer" class="app-consent__policy" data-v-d611797d="">домофонъ.рф</a>
+          </div>
+        </div>
+        <div class="app-consent__ruler" aria-hidden="true" data-v-d611797d="">
+          <canvas class="app-consent__ruler-canvas" data-v-d611797d=""></canvas>
+        </div>
+      </section>
+    </div>
+
+    <main id="top" class="home" data-v-444af203="">
+      <!-- Pinned Sticky Story Track -->
+      <div class="story" style="--library: 4.5; --pinned: 42;" data-v-444af203="">
+        <span id="library" class="story__mark" style="top: calc(4.5 * 100svh);" data-v-444af203=""></span>
+        <span id="how-it-works" class="story__mark" style="top: calc(20.0 * 100svh);" data-v-444af203=""></span>
+        <span id="mcp" class="story__mark" style="top: calc(30.0 * 100svh);" data-v-444af203=""></span>
+
+        <div class="story__stage is-told" data-v-444af203="">
+          <!-- Slot 0: WebGL 3D Canvas -->
+          <canvas class="story-scene is-drawn" data-v-aafda1ff=""></canvas>
+
+          <!-- Slot 1: Hero -->
+          <section class="hero is-on" data-v-321f34ea="" style="visibility: visible;">
+            <div class="container hero__container" data-tall="" data-v-321f34ea="">
+              <h1 class="hero__title" data-v-321f34ea="">
+                <span class="hero__title-group-1" data-reveal="heading" data-v-321f34ea="">
+                  <span class="hero__title-sub-1" data-v-321f34ea="">Нейро</span>
+                  <span class="hero__title-sub-2" data-v-321f34ea="">Интенсивы</span>
+                </span>
+                <span class="hero__title-group-2" data-reveal="heading" data-v-321f34ea="">
+                  <span class="hero__title-sub-3" data-v-321f34ea="">Идея</span>
+                  <span class="hero__title-sub-4" data-v-321f34ea="">в</span>
+                  <span class="hero__title-sub-5" data-v-321f34ea="">
+                    <span aria-hidden="true">(</span><span class="hero__marquee" data-reveal-whole="" data-v-321f34ea=""><span class="hero__marquee-size" data-word="деле" aria-hidden="true" data-v-321f34ea=""></span><span class="hero__marquee-track" data-v-321f34ea=""><span class="hero__marquee-word" data-v-321f34ea="">деле</span><span class="hero__marquee-word hero__marquee-copy" data-word="деле" aria-hidden="true" data-v-321f34ea=""></span></span></span><span aria-hidden="true">)</span>
+                  </span>
+                </span>
+              </h1>
+              <div class="hero__texts" data-v-321f34ea="">
+                <div class="hero__brands">
+                  <span class="hero__brand-chip hero__brand-chip--neuro"><img src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы"></span>
+                  <span class="hero__brand-chip hero__brand-chip--domofone"><img src="./assets/logo-domofone-inverted.png" alt="DOMOFONE"></span>
+                  <span class="hero__brand-chip hero__brand-chip--tvoe"><img src="./assets/logo-tvoe-mesto.png" alt="Твоё место"></span>
+                  <span class="hero__brand-chip hero__brand-chip--cmc"><img src="./assets/logo-cmc.png" alt="Черняховский молодёжный центр"></span>
+                </div>
+                <p class="hero__text hero__text-1" data-reveal="text" data-v-321f34ea="">Образовательные буткемпы для молодёжи в сфере креативных медиа и нейросетей от DomoFone</p>
+                <p class="hero__text hero__text-2" data-reveal="text" data-v-321f34ea="">От замысла и эксперимента до готового медиапроекта с поддержкой наставников</p>
+                <p class="hero__text hero__text-3" data-reveal="text" data-v-321f34ea="">Черняховск · домофонъ.рф · 2026–2027</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slot 2: Library / Concept & Problem -->
+          <section class="library" data-v-d4641817="">
+            <div class="library__frame" data-tall="" data-v-d4641817="">
+              <div class="library__wall" data-story="wall" data-v-d4641817=""></div>
+              <div class="container grid library__container" data-v-d4641817="">
+                <div class="library__text" data-v-d4641817="">
+                  <div class="library__heading" data-v-d4641817="">
+                    <h2 class="library__title" data-reveal="heading" data-v-d4641817="">Творческая лаборатория</h2>
+                    <div class="library__copy" data-v-d4641817="">
+                      <p class="library__copy-1" data-reveal="text" data-v-d4641817="">Доступ к инструментам ещё не означает умение ими пользоваться. 99% знают об ИИ, но только практика превращает технологию в проект.</p>
+                      <p class="library__copy-2" data-reveal="text" data-v-d4641817="">90% считают важным развитие креативных индустрий (ВЦИОМ, 2024–2025). Мы создаём среду, где молодёжь реализует собственные замыслы.</p>
+                    </div>
+                  </div>
+                  <div class="library__action" data-reveal="block" data-v-d4641817="">
+                    <a href="#how-it-works" class="app-button app-button--primary app-button--m" data-v-db62c44e="" data-v-d4641817="">
+                      <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+                      <span class="app-button__frame" data-v-db62c44e="">
+                        <span class="app-button__content" data-v-db62c44e="">
+                          <span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span>
+                          <span class="app-button__label" data-v-db62c44e="">Модель обучения</span>
+                          <span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span>
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slot 3: Categories / 4 Directions & Principles -->
+          <section class="categories" data-v-dbfd8d2e="">
+            <div class="container categories__body" data-v-dbfd8d2e="">
+              <div class="categories__cards" aria-hidden="true" data-v-dbfd8d2e="">
+                <div class="categories__field" data-story="categories" data-v-dbfd8d2e=""></div>
+              </div>
+              <div class="categories__list" style="--mask-top: -109px; --mask-bottom: 805px; --fade-top: 0px; --fade-bottom: 0px;" data-v-dbfd8d2e="">
+                <div class="app-ruler categories__ruler" aria-hidden="true" data-v-d73b2274="" data-v-dbfd8d2e="">
+                  <canvas class="app-ruler__canvas" data-v-d73b2274=""></canvas>
+                </div>
+                <div class="categories__rows" data-v-dbfd8d2e="">
+                  <span class="categories__arrow" data-reveal="block" aria-hidden="true" data-v-dbfd8d2e=""><span>→</span></span>
+                  <ul class="categories__items" data-v-dbfd8d2e="">
+                    <li class="categories__item" aria-current="true" data-cat="0" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Видео и кино</span></button></li>
+                    <li class="categories__item" data-cat="1" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Миры</span></button></li>
+                    <li class="categories__item" data-cat="2" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Игры</span></button></li>
+                    <li class="categories__item" data-cat="3" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Брендинг</span></button></li>
+                    <li class="categories__item" data-cat="4" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Нейросети</span></button></li>
+                    <li class="categories__item" data-cat="5" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Команда</span></button></li>
+                    <li class="categories__item" data-cat="6" data-v-dbfd8d2e=""><button type="button" class="categories__pick" data-v-dbfd8d2e=""><span class="categories__name" data-v-dbfd8d2e="">Защита</span></button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slot 4: Shortcut -->
+          <section class="shortcut" data-v-d0b20763="">
+            <div class="shortcut__ride" data-v-d0b20763="">
+              <h2 class="shortcut__title" data-reveal="heading" data-v-d0b20763="">от идеи к (проекту)</h2>
+            </div>
+          </section>
+
+          <!-- Slot 5: Customization / 4 Stages of Participant Work -->
+          <section class="customization" data-v-b1e0881b="">
+            <div class="customization__panel" data-story="panel" aria-hidden="true" data-v-b1e0881b=""></div>
+            <div class="customization__canvas" aria-hidden="true" data-v-b1e0881b="">
+              <div class="customization__words" data-v-b1e0881b="">
+                <p class="customization__type" data-v-b1e0881b="">Видео и кино</p>
+              </div>
+              <div class="customization__words customization__words--dark" style="clip-path: inset(0% 0px 100%);" data-v-b1e0881b="">
+                <p class="customization__type customization__type--dark" data-v-b1e0881b="">Визуальные миры</p>
+              </div>
+            </div>
+            <div class="customization__timeline" aria-hidden="true" data-v-b1e0881b="">
+              <div class="customization__track" data-v-b1e0881b="">
+                <div class="customization__clip" data-clip="0" style="left: 0%; width: 100%;" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-08-rockets.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-13-comfy-nodes.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-12-bootcamp-laptops.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-11-purple-rocket.jpg" data-v-b1e0881b="">
+                  <span class="customization__label" data-v-b1e0881b="">01 Найти</span>
+                  <span class="customization__length" data-v-b1e0881b="">Замысел</span>
+                </div>
+                <div class="customization__clip" data-clip="1" style="left: 50%; width: 50%; visibility: hidden;" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-07-biksh-film.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-10-games-toy.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/logo-tvoe-mesto-card.png" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-03-youth-group.jpg" data-v-b1e0881b="">
+                  <span class="customization__label" data-v-b1e0881b="">03 Создать</span>
+                  <span class="customization__length" data-v-b1e0881b="">Сборка</span>
+                </div>
+                <div class="customization__clip" data-clip="2" style="left: 66.667%; width: 33.333%; visibility: hidden;" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-04-stage-red.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-14-3d-trophy.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-09-class-biksh.jpg" data-v-b1e0881b="">
+                  <img class="customization__frame" alt="" decoding="async" src="./assets/tg-05-performer.jpg" data-v-b1e0881b="">
+                  <span class="customization__label" data-v-b1e0881b="">04 Представить</span>
+                  <span class="customization__length" data-v-b1e0881b="">Защита</span>
+                </div>
+              </div>
+            </div>
+            <div class="customization__steps" data-v-b1e0881b="">
+              <div class="app-ruler customization__ruler" aria-hidden="true" data-v-d73b2274="" data-v-b1e0881b="">
+                <canvas class="app-ruler__canvas" data-v-d73b2274=""></canvas>
+              </div>
+              <div class="customization__view" style="--fade-top: 0px; --fade-bottom: 24px;" data-v-b1e0881b="">
+                <ol class="customization__list" data-v-b1e0881b="">
+                  <li class="customization__step" data-step="0" aria-current="true" data-v-b1e0881b="">
+                    <button type="button" class="customization__pick" data-v-b1e0881b="">
+                      <span class="customization__index" data-v-b1e0881b=""><span class="customization__number" data-v-b1e0881b="">01</span></span>
+                      <span class="customization__copy" data-v-b1e0881b="">
+                        <span class="customization__name" data-v-b1e0881b="">Найти</span>
+                        <span class="customization__text" data-v-b1e0881b="">Определить замысел, референсы и понять, какое впечатление должен производить итоговый результат.</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li class="customization__step" data-step="1" data-v-b1e0881b="">
+                    <button type="button" class="customization__pick" data-v-b1e0881b="">
+                      <span class="customization__index" data-v-b1e0881b=""><span class="customization__number" data-v-b1e0881b="">02</span></span>
+                      <span class="customization__copy" data-v-b1e0881b="">
+                        <span class="customization__name" data-v-b1e0881b="">Исследовать</span>
+                        <span class="customization__text" data-v-b1e0881b="">Изучить нейросетевые пайплайны, протестировать инструменты ИИ и выбрать лучшее решение.</span>
+                      </span>
+                    </button>
+                  </li>
+                  <li class="customization__step" data-step="2" data-v-b1e0881b="">
+                    <button type="button" class="customization__pick" data-v-b1e0881b="">
+                      <span class="customization__index" data-v-b1e0881b=""><span class="customization__number" data-v-b1e0881b="">03</span></span>
+                      <span class="customization__copy" data-v-b1e0881b="">
+                        <span class="customization__name" data-v-b1e0881b="">Создать</span>
+                        <span class="customization__text" data-v-b1e0881b="">Практически собрать собственный медиапроект в команде с поддержкой наставников.</span>
+                      </span>
+                    </button>
+                    <span class="customization__swatches" data-v-b1e0881b="">
+                      <span class="customization__colours" data-v-b1e0881b="">
+                        <button type="button" class="customization__swatch" data-swatch="0" aria-label="Видео и кино" style="background: linear-gradient(135deg, #1b1826, #7b4dff);" data-v-b1e0881b=""></button>
+                        <button type="button" class="customization__swatch" data-swatch="1" aria-label="Визуальные миры" style="background: linear-gradient(135deg, #632dff, #c8ff00);" data-v-b1e0881b=""></button>
+                        <button type="button" class="customization__swatch" data-swatch="2" aria-label="Игры и интерактив" style="background: linear-gradient(135deg, #191c22, #ff6b35);" data-v-b1e0881b=""></button>
+                        <button type="button" class="customization__swatch" data-swatch="3" aria-label="Дизайн и брендинг" style="background: linear-gradient(135deg, #21242b, #e8eaef);" data-v-b1e0881b=""></button>
+                        <span class="customization__ring" style="transform: translateX(0px);" data-v-b1e0881b=""></span>
+                      </span>
+                    </span>
+                  </li>
+                  <li class="customization__step" data-step="3" data-v-b1e0881b="">
+                    <button type="button" class="customization__pick" data-v-b1e0881b="">
+                      <span class="customization__index" data-v-b1e0881b=""><span class="customization__number" data-v-b1e0881b="">04</span></span>
+                      <span class="customization__copy" data-v-b1e0881b="">
+                        <span class="customization__name" data-v-b1e0881b="">Представить</span>
+                        <span class="customization__text" data-v-b1e0881b="">Подготовить презентацию, выступить со сцены на защите и получить обратную связь.</span>
+                      </span>
+                    </button>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <h2 class="customization__more" style="visibility: hidden; opacity: 0;" data-v-b1e0881b="">
+              <span class="customization__line" data-v-b1e0881b=""><span class="customization__arrow" aria-hidden="true" data-v-b1e0881b="">→</span> Изучение</span>
+              <span class="customization__line customization__line--in" data-v-b1e0881b="">эксперимент</span>
+              <span class="customization__line customization__line--right" data-v-b1e0881b="">применение</span>
+              <span class="customization__line customization__line--end" data-v-b1e0881b="">готовый результат</span>
+            </h2>
+          </section>
+
+          <!-- Slot 6: Agents / Clear Architectural Roadmap 2026–2027 -->
+          <section class="agents" style="--open: 0; --late: 0;" data-v-de13d765="">
+            <div class="agents__frame" data-tall="" data-v-de13d765="">
+              <div class="agents__talk" data-v-de13d765="">
+                <div class="agents__words" data-v-de13d765="">
+                  <h2 class="agents__title" data-reveal="heading" data-v-de13d765="">План <span class="agents__title-arrow" aria-hidden="true" data-v-de13d765="">→ </span>2026–2027</h2>
+                  <p class="agents__text agents__text--first" data-reveal="text" data-v-de13d765="">4 этапа запуска: от отбора заявок и эссе в декабре до летнего интенсива.</p>
+                  <p class="agents__text agents__text--second" data-reveal="text" data-v-de13d765="">Площадки: «Наша территория» (п. Краснополянское) и Молодёжный центр Черняховска.</p>
+                </div>
+
+                <!-- Clean 4-Step Interactive Roadmap List -->
+                <div class="agents__roadmap" data-roadmap-list>
+                  <button type="button" class="agents__milestone is-active" data-milestone="0">
+                    <span class="agents__m-date">Дек 2026</span>
+                    <span class="agents__m-title">Старт «Межсезонья»</span>
+                    <span class="agents__m-desc">Открытие приёма заявок и эссе от 3 партнёров с 20 декабря на домофонъ.рф</span>
+                  </button>
+                  <button type="button" class="agents__milestone" data-milestone="1">
+                    <span class="agents__m-date">Янв 2027</span>
+                    <span class="agents__m-title">Зимний запуск (~2 янв)</span>
+                    <span class="agents__m-desc">Работа команд над кейсами, мастер-классы с кураторами и наставниками</span>
+                  </button>
+                  <button type="button" class="agents__milestone" data-milestone="2">
+                    <span class="agents__m-date">Март 2027</span>
+                    <span class="agents__m-title">Партнёры и ресурсы</span>
+                    <span class="agents__m-desc">Расширение программы на площадках Краснополянского и Черняховска</span>
+                  </button>
+                  <button type="button" class="agents__milestone" data-milestone="3">
+                    <span class="agents__m-date">Июль 2027</span>
+                    <span class="agents__m-title">Основной интенсив</span>
+                    <span class="agents__m-desc">Масштабный летний поток на ~150 участников с публичной защитой</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="agents__grown" aria-hidden="true" data-v-de13d765=""></div>
+            </div>
+          </section>
+
+          <!-- Slot 8: Devices / Environment & Resources -->
+          <section class="devices" data-v-92caa201="">
+            <div class="devices__words" style="visibility: visible;" data-v-92caa201="">
+              <h2 class="devices__title" data-reveal="heading" data-v-92caa201="">Среда <span aria-hidden="true" data-v-92caa201="">→</span> и ресурсы</h2>
+              <div class="devices__copy" data-v-92caa201="">
+                <p class="devices__text" data-reveal="text" data-v-92caa201="">Помещения, компьютеры, ПО, методические материалы и доступ к цифровым и ИИ-сервисам.</p>
+                <p class="devices__text" data-reveal="text" data-v-92caa201="">Кураторы команд, наставники и преподаватели сопровождают участников на площадках в Черняховске и Краснополянском.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slot 9: Export / Offseason Applications & 3 Partner Cases -->
+          <section class="export" data-v-a78e4a07="">
+            <div class="export__frame" data-tall="" data-v-a78e4a07="">
+              <div class="export__formats" data-story="export-room" aria-hidden="true" data-v-a78e4a07="">
+                <div class="export__shapes" style="opacity: 1; transform: scale(1); --hole-width: 540px; --hole-height: 304px;" data-v-a78e4a07="">
+                  <div class="export__band export__band--top" data-v-a78e4a07=""><span class="export__shape export__shape--square" data-v-a78e4a07=""></span><span class="export__shape export__shape--wide" data-v-a78e4a07=""></span></div>
+                  <div class="export__band export__band--bottom" data-v-a78e4a07=""><span class="export__shape export__shape--square" data-v-a78e4a07=""></span><span class="export__shape export__shape--wide" data-v-a78e4a07=""></span></div>
+                  <div class="export__band export__band--left" data-v-a78e4a07=""><span class="export__shape export__shape--square" data-v-a78e4a07=""></span><span class="export__shape export__shape--wide" data-v-a78e4a07=""></span></div>
+                  <div class="export__band export__band--right" data-v-a78e4a07=""><span class="export__shape export__shape--square" data-v-a78e4a07=""></span><span class="export__shape export__shape--wide" data-v-a78e4a07=""></span></div>
+                </div>
+                <div class="export__partner-plaque" data-export-partner-plaque>
+                  <img src="./assets/logo-domofone-inverted.png" alt="DOMOFONE" data-export-partner-logo>
+                  <span data-export-partner-name>Официальный партнёр · DomoFone</span>
+                </div>
+              </div>
+              <div class="export__words" data-v-a78e4a07="">
+                <h2 class="export__title" data-reveal="heading" data-v-a78e4a07="">Межсезонье. <span aria-hidden="true" data-v-a78e4a07="">→</span> Подача заявок</h2>
+                <div class="export__lower" data-v-a78e4a07="">
+                  <div class="export__controls" data-v-a78e4a07="">
+                    <div class="export__row" data-v-a78e4a07="">
+                      <div class="app-switch" role="radiogroup" aria-label="Трек заявки" data-export-group="ratio" data-v-a8df1068="" data-v-a78e4a07="">
+                        <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068=""></span>
+                        <div class="app-switch__dark" data-v-a8df1068="">
+                          <button type="button" role="radio" aria-checked="true" class="app-switch__option" data-val="16:9" data-track-name="Видео и кино" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Кино</span></button>
+                          <button type="button" role="radio" aria-checked="false" class="app-switch__option" data-val="4:3" data-track-name="Визуальные миры" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Миры</span></button>
+                          <button type="button" role="radio" aria-checked="false" class="app-switch__option" data-val="1:1" data-track-name="Игры и интерактив" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Игры</span></button>
+                          <button type="button" role="radio" aria-checked="false" class="app-switch__option" data-val="4:5" data-track-name="Дизайн и брендинг" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Бренд</span></button>
+                        </div>
+                        <div class="app-switch__light" aria-hidden="true" data-v-a8df1068="">
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Кино</span></span>
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Миры</span></span>
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Игры</span></span>
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Бренд</span></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="export__row" data-v-a78e4a07="">
+                      <div class="app-switch" role="radiogroup" aria-label="Партнёр кейса" data-export-group="partner" data-v-a8df1068="" data-v-a78e4a07="">
+                        <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068=""></span>
+                        <div class="app-switch__dark" data-v-a8df1068="">
+                          <button type="button" role="radio" aria-checked="true" class="app-switch__option" data-partner="0" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">DomoFone</span></button>
+                          <button type="button" role="radio" aria-checked="false" class="app-switch__option" data-partner="1" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Твоё место</span></button>
+                          <button type="button" role="radio" aria-checked="false" class="app-switch__option" data-partner="2" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Молодёжный центр</span></button>
+                        </div>
+                        <div class="app-switch__light" aria-hidden="true" data-v-a8df1068="">
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">DomoFone</span></span>
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Твоё место</span></span>
+                          <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Молодёжный центр</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="export__case-card" data-case-card>
+                    <div class="export__case-head">
+                      <span class="export__case-badge" data-case-badge>Кейс партнёра · DomoFone</span>
+                      <span class="export__case-track" data-case-track>Трек: Видео и кино</span>
+                    </div>
+                    <p class="export__case-prompt" data-case-prompt>«Медиакоммуникации. Как научить молодёжь создавать, а не потреблять. Предложите своё решение проблемы»</p>
+                    <div class="export__essay-rules">
+                      <span class="export__rule-pill">Эссе до 2 стр. А4</span>
+                      <span class="export__rule-pill">Times New Roman, 14 кегль</span>
+                      <span class="export__rule-pill">Интервал 1,5</span>
+                      <span class="export__rule-pill">Приём с 20 дек · старт ~2 янв</span>
+                    </div>
+                    <div class="export__case-foot">
+                      <span class="export__case-note">Опыт в съёмке, дизайне или ИИ необязателен · <a href="https://нейроинтенсивы.домофонъ.рф/данные" target="_blank" rel="noopener noreferrer" style="color:#632dff;text-decoration:underline;">Политика конфиденциальности</a></span>
+                      <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" target="_blank" rel="noopener noreferrer" class="export__apply-link">Подать заявку →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="story__room" data-v-444af203=""></div>
+      </div>
+
+      <!-- Participation & Tracks Section -->
+      <section id="pricing" class="pricing" aria-labelledby="pricing-title" data-v-26c880b4="" data-v-444af203="">
+        <div class="pricing__header" data-v-26c880b4="">
+          <div class="pricing__heading" data-v-26c880b4="">
+            <h2 id="pricing-title" class="pricing__title" data-v-26c880b4="">Участие и партнёрство в «НейроИнтенсивах»</h2>
+            <p class="pricing__lead" data-v-26c880b4="">Объединение DomoFone · Черняховск, 2026–2027.</p>
+          </div>
+          <div class="app-switch" role="radiogroup" aria-label="Программа" data-billing-switch data-v-a8df1068="" data-v-26c880b4="">
+            <span class="app-switch__pill" aria-hidden="true" data-v-a8df1068=""></span>
+            <div class="app-switch__dark" data-v-a8df1068="">
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" class="app-switch__option" data-billing="monthly" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Межсезонье</span></button>
+              <button type="button" role="radio" aria-checked="true" tabindex="0" class="app-switch__option" data-billing="yearly" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Основной</span><span class="app-switch__badge" data-v-a8df1068="">2027</span></button>
+            </div>
+            <div class="app-switch__light" aria-hidden="true" data-v-a8df1068="">
+              <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Межсезонье</span></span>
+              <span class="app-switch__option" data-v-a8df1068=""><span class="app-switch__label" data-v-a8df1068="">Основной</span><span class="app-switch__badge" data-v-a8df1068="">2027</span></span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="pricing__plans" data-v-26c880b4="">
+          <li class="pricing__plan" data-v-26c880b4="">
+            <div class="pricing__body" data-v-26c880b4="">
+              <div class="pricing__top" data-v-26c880b4="">
+                <span class="pricing__name" data-v-26c880b4="">Участник</span>
+                <h3 class="pricing__claim" data-v-26c880b4="">Создай проект</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4="">
+                <div class="pricing__amount" data-v-26c880b4="">
+                  <span class="price-roll pricing__figure" data-v-204c423f="" data-v-26c880b4="">
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f="">
+                      <span class="price-roll__strip" style="transform: translateY(-4em);" data-v-204c423f="">
+                        <span class="price-roll__digit" data-v-204c423f="">0</span><span class="price-roll__digit" data-v-204c423f="">1</span><span class="price-roll__digit" data-v-204c423f="">2</span><span class="price-roll__digit" data-v-204c423f="">3</span><span class="price-roll__digit" data-v-204c423f="">4</span><span class="price-roll__digit" data-v-204c423f="">5</span><span class="price-roll__digit" data-v-204c423f="">6</span><span class="price-roll__digit" data-v-204c423f="">7</span><span class="price-roll__digit" data-v-204c423f="">8</span><span class="price-roll__digit" data-v-204c423f="">9</span><span class="price-roll__digit" data-v-204c423f="">0</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span class="pricing__per" data-v-26c880b4="">направления</span>
+                </div>
+                <span class="text-roll pricing__note" data-v-c2ca0c33="" data-v-26c880b4=""><span class="text-roll__line" data-row="0" data-v-c2ca0c33="">Бесплатное участие по заявке</span></span>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4="">
+                <li class="pricing__feature" data-v-26c880b4="">ИИ в видео и кино, миры, игры, дизайн</li>
+                <li class="pricing__feature" data-v-26c880b4="">Модель: найти → исследовать → создать</li>
+                <li class="pricing__feature" data-v-26c880b4="">Командная работа с наставником</li>
+                <li class="pricing__feature" data-v-26c880b4="">Публичная защита и работа в портфолио</li>
+                <li class="pricing__feature" data-v-26c880b4="">Черняховск и пос. Краснополянское</li>
+              </ul>
+            </div>
+            <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l pricing__action" data-v-db62c44e="" data-v-26c880b4="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span><span class="app-button__label" data-v-db62c44e="">Подать заявку</span><span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span></span></span>
+            </a>
+          </li>
+
+          <li class="pricing__plan" data-v-26c880b4="">
+            <div class="pricing__body" data-v-26c880b4="">
+              <div class="pricing__top" data-v-26c880b4="">
+                <span class="pricing__name" data-v-26c880b4="">Наставник</span>
+                <h3 class="pricing__claim" data-v-26c880b4="">Курируй команды</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4="">
+                <div class="pricing__amount" data-v-26c880b4="">
+                  <span class="price-roll pricing__figure" data-v-204c423f="" data-v-26c880b4="">
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f="">
+                      <span class="price-roll__strip" style="transform: translateY(-4em);" data-v-204c423f="">
+                        <span class="price-roll__digit" data-v-204c423f="">0</span><span class="price-roll__digit" data-v-204c423f="">1</span><span class="price-roll__digit" data-v-204c423f="">2</span><span class="price-roll__digit" data-v-204c423f="">3</span><span class="price-roll__digit" data-v-204c423f="">4</span><span class="price-roll__digit" data-v-204c423f="">5</span><span class="price-roll__digit" data-v-204c423f="">6</span><span class="price-roll__digit" data-v-204c423f="">7</span><span class="price-roll__digit" data-v-204c423f="">8</span><span class="price-roll__digit" data-v-204c423f="">9</span><span class="price-roll__digit" data-v-204c423f="">0</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span class="pricing__per" data-v-26c880b4="">этапа</span>
+                </div>
+                <span class="text-roll pricing__note" data-v-c2ca0c33="" data-v-26c880b4=""><span class="text-roll__line" data-row="0" data-v-c2ca0c33="">Сопровождение от идеи до защиты</span></span>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4="">
+                <li class="pricing__feature" data-v-26c880b4="">Помощь в выборе и освоении инструментов</li>
+                <li class="pricing__feature" data-v-26c880b4="">Междисциплинарная работа с молодёжью</li>
+                <li class="pricing__feature" data-v-26c880b4="">Методические материалы и инструкции</li>
+                <li class="pricing__feature" data-v-26c880b4="">Обратная связь и жюри защиты проектов</li>
+              </ul>
+            </div>
+            <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l pricing__action" data-v-db62c44e="" data-v-26c880b4="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span><span class="app-button__label" data-v-db62c44e="">Стать наставником</span><span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span></span></span>
+            </a>
+          </li>
+
+          <li class="is-pro pricing__plan" data-v-26c880b4="">
+            <div class="pricing__body" data-v-26c880b4="">
+              <div class="pricing__top" data-v-26c880b4="">
+                <span class="pricing__name" data-v-26c880b4="">Охват и партнёры</span>
+                <h3 class="pricing__claim" data-v-26c880b4="">Инициативы DomoFone</h3>
+              </div>
+              <div class="pricing__price" data-v-26c880b4="">
+                <div class="pricing__amount" data-v-26c880b4="">
+                  <span class="price-roll pricing__figure" data-pro-price data-v-204c423f="" data-v-26c880b4="">
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f="">
+                      <span class="price-roll__strip" data-digit="hundreds" style="transform: translateY(-1em);" data-v-204c423f="">
+                        <span class="price-roll__digit" data-v-204c423f="">0</span><span class="price-roll__digit" data-v-204c423f="">1</span><span class="price-roll__digit" data-v-204c423f="">2</span><span class="price-roll__digit" data-v-204c423f="">3</span><span class="price-roll__digit" data-v-204c423f="">4</span><span class="price-roll__digit" data-v-204c423f="">5</span><span class="price-roll__digit" data-v-204c423f="">6</span><span class="price-roll__digit" data-v-204c423f="">7</span><span class="price-roll__digit" data-v-204c423f="">8</span><span class="price-roll__digit" data-v-204c423f="">9</span><span class="price-roll__digit" data-v-204c423f="">0</span>
+                      </span>
+                    </span>
+                    <span class="price-roll__figure" aria-hidden="true" data-v-204c423f="">
+                      <span class="price-roll__strip" data-digit="tens" style="transform: translateY(-5em);" data-v-204c423f="">
+                        <span class="price-roll__digit" data-v-204c423f="">0</span><span class="price-roll__digit" data-v-204c423f="">1</span><span class="price-roll__digit" data-v-204c423f="">2</span><span class="price-roll__digit" data-v-204c423f="">3</span><span class="price-roll__digit" data-v-204c423f="">4</span><span class="price-roll__digit" data-v-204c423f="">5</span><span class="price-roll__digit" data-v-204c423f="">6</span><span class="price-roll__digit" data-v-204c423f="">7</span><span class="price-roll__digit" data-v-204c423f="">8</span><span class="price-roll__digit" data-v-204c423f="">9</span><span class="price-roll__digit" data-v-204c423f="">0</span>
+                      </span>
+                    </span>
+                    <span class="price-roll__figure" data-digit-wrap="ones" aria-hidden="true" data-v-204c423f="">
+                      <span class="price-roll__strip" data-digit="ones" style="transform: translateY(0em);" data-v-204c423f="">
+                        <span class="price-roll__digit" data-v-204c423f="">0</span><span class="price-roll__digit" data-v-204c423f="">1</span><span class="price-roll__digit" data-v-204c423f="">2</span><span class="price-roll__digit" data-v-204c423f="">3</span><span class="price-roll__digit" data-v-204c423f="">4</span><span class="price-roll__digit" data-v-204c423f="">5</span><span class="price-roll__digit" data-v-204c423f="">6</span><span class="price-roll__digit" data-v-204c423f="">7</span><span class="price-roll__digit" data-v-204c423f="">8</span><span class="price-roll__digit" data-v-204c423f="">9</span><span class="price-roll__digit" data-v-204c423f="">0</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span class="pricing__per" data-pro-unit data-v-26c880b4="">человек</span>
+                </div>
+                <span class="text-roll pricing__note" data-pro-note data-v-c2ca0c33="" data-v-26c880b4="">
+                  <span class="text-roll__line" data-row="0" data-v-c2ca0c33="">Июль 2027 · годовой охват DomoFone</span>
+                </span>
+              </div>
+              <ul class="pricing__features" data-v-26c880b4="">
+                <li class="pricing__feature" data-v-26c880b4="">МАУ «Молодёжный центр» и DomoFone</li>
+                <li class="pricing__feature" data-v-26c880b4="">Площадка «Наша территория» (Краснополянское)</li>
+                <li class="pricing__feature" data-v-26c880b4="">Экспертная, техническая и медийная поддержка</li>
+                <li class="pricing__feature" data-v-26c880b4="">Портал домофонъ.рф</li>
+              </ul>
+            </div>
+            <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--l pricing__action" data-pro-cta data-v-db62c44e="" data-v-26c880b4="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span><span class="app-button__label" data-v-db62c44e="">На сайт домофонъ.рф</span><span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span></span></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="pricing__fine" data-v-26c880b4="">
+          Образовательный проект «НейроИнтенсивы» объединения DomoFone (домофонъ.рф). Черняховск и Краснополянское, 2026–2027.
+        </p>
+      </section>
+
+      <!-- Bottom Contact / Start CTA Section -->
+      <section id="contact" class="start" aria-labelledby="start-title" data-v-edc3f623="" data-v-444af203="">
+        <canvas class="start__scene" aria-hidden="true"></canvas>
+        <div class="start__content" data-v-edc3f623="">
+          <div class="start__words" data-v-edc3f623="">
+            <h2 id="start-title" class="start__title" data-v-edc3f623="">
+              <span data-v-edc3f623="">Приходи с идеей. Увидишь
+                <span class="start__bracket" data-v-edc3f623="">
+                  <span data-v-edc3f623="">её <span aria-hidden="true" data-v-edc3f623="">(</span></span><span class="start__marquee" data-v-edc3f623=""><span class="start__marquee-size" data-word="в деле" aria-hidden="true" data-v-edc3f623=""></span><span class="start__marquee-track" data-v-edc3f623=""><span class="start__marquee-word" data-v-edc3f623="">в деле</span><span class="start__marquee-word start__marquee-copy" data-word="в деле" aria-hidden="true" data-v-edc3f623=""></span></span></span><span aria-hidden="true" data-v-edc3f623="">)</span>
+                </span>
+              </span>
+            </h2>
+            <p class="start__text" data-v-edc3f623="">домофонъ.рф — буткемпы DomoFone в Черняховске и Калининградской области.</p>
+          </div>
+          <div class="start__actions" data-v-edc3f623="">
+            <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--l" data-v-edc3f623="" data-v-db62c44e="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span><span class="app-button__label" data-v-db62c44e="">Подать заявку</span><span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span></span></span>
+            </a>
+            <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-button app-button--secondary app-button--l" data-v-edc3f623="" data-v-db62c44e="">
+              <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+              <span class="app-button__frame" data-v-db62c44e=""><span class="app-button__content" data-v-db62c44e=""><span class="app-button__arrow-start" aria-hidden="true" data-v-db62c44e=""></span><span class="app-button__label" data-v-db62c44e="">домофонъ.рф</span><span class="app-button__arrow-end" aria-hidden="true" data-v-db62c44e=""></span></span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Original Logos -->
+    <footer class="app-footer" data-v-12c0fe59="">
+      <div class="app-footer__top" data-v-12c0fe59="">
+        <div class="app-footer__brand" data-v-12c0fe59="">
+          <p class="app-footer__line" data-v-12c0fe59="">Креативные медиа<br>для молодёжи</p>
+          <a href="https://домофонъ.рф" target="_blank" rel="noopener noreferrer" class="app-link app-link--line app-footer__mail" data-v-50f980ac="" data-v-12c0fe59="">
+            <span class="app-link__label app-link__label--line" data-v-50f980ac="">домофонъ.рф</span>
+          </a>
+          <div class="app-footer__partners">
+            <span class="app-footer__partner-pill"><img src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы"></span>
+            <span class="app-footer__partner-pill"><img src="./assets/logo-domofone-inverted.png" alt="DOMOFONE"></span>
+            <span class="app-footer__partner-pill app-footer__partner-pill--tvoe"><img src="./assets/logo-tvoe-mesto.png" alt="Твоё место"></span>
+            <span class="app-footer__partner-pill app-footer__partner-pill--cmc"><img src="./assets/logo-cmc.png" alt="Черняховский молодёжный центр"></span>
+          </div>
+        </div>
+        <nav class="app-footer__links" aria-label="Нижняя навигация" data-v-12c0fe59="">
+          <div class="app-footer__pages" data-v-12c0fe59="">
+            <div class="app-footer__column" data-v-12c0fe59="">
+              <span class="app-footer__title" data-v-12c0fe59="">Проект</span>
+              <a href="#library" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Направления</span></span></a>
+              <a href="#how-it-works" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Модель</span></span></a>
+              <a href="#mcp" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Дорожная карта</span></span></a>
+              <a href="#pricing" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Участие</span></span></a>
+              <a href="#contact" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Контакты</span></span></a>
+            </div>
+            <div class="app-footer__column" data-v-12c0fe59="">
+              <span class="app-footer__title" data-v-12c0fe59="">Площадки</span>
+              <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">DomoFone</span></span></a>
+              <a href="#mcp" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Наша территория</span></span></a>
+              <a href="#mcp" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Молодёжный центр</span></span></a>
+            </div>
+          </div>
+          <div class="app-footer__column" data-v-12c0fe59="">
+            <span class="app-footer__title" data-v-12c0fe59="">О проекте</span>
+            <div class="app-footer__legal" data-v-12c0fe59="">
+              <a href="#library" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">НейроИнтенсивы</span></span></a>
+              <a href="#mcp" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">План 2026–2027</span></span></a>
+              <a href="#contact" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Черняховск 2026</span></span></a>
+              <a href="https://домофонъ.рф" target="_blank" rel="noopener noreferrer" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Портал домофонъ.рф</span></span></a>
+              <a href="https://нейроинтенсивы.домофонъ.рф/данные" target="_blank" rel="noopener noreferrer" class="app-link app-link--roll app-footer__link" data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Политика конфиденциальности</span></span></a>
+              <button type="button" class="app-link app-link--roll app-footer__link" data-open-cookie-settings data-v-50f980ac="" data-v-12c0fe59=""><span class="app-link__words" data-v-50f980ac=""><span class="app-link__text" data-v-50f980ac="">Настройки cookie</span></span></button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="app-footer__sign" data-v-12c0fe59="">
+        <div class="app-footer__domofone-lockup">
+          <span class="logo-carousel is-drawn app-footer__mark" aria-hidden="true" data-v-31aace83="" data-v-12c0fe59="">
+            <img class="logo-carousel__still" alt="" src="./assets/logo-domofone-tight.png" data-v-31aace83="">
+            <canvas class="logo-carousel__canvas" width="217" height="217" data-v-31aace83=""></canvas>
+          </span>
+          <img class="app-footer__domofone-img" src="./assets/logo-domofone-tight.png" alt="DOMOFONE">
+          <img class="app-footer__neuro-img" src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы">
+        </div>
+        <div class="app-footer__bottom" data-v-12c0fe59="">
+          <span class="app-footer__small" data-v-12c0fe59="">© 2026 DomoFone · «НейроИнтенсивы»</span>
+          <span class="app-footer__credit" data-v-12c0fe59="">сайт проекта <a class="app-footer__studio" target="_blank" rel="noopener noreferrer" href="https://домофонъ.рф" data-v-12c0fe59="">домофонъ.рф</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js?v=16"></script>
+</body>
+</html>

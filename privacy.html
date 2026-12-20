@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Политика конфиденциальности — НейроИнтенсивы. Межсезонье · DomoFone</title>
+  <meta name="description" content="Политика конфиденциальности проекта «НейроИнтенсивы. Межсезонье» объединения DomoFone (домофонъ.рф): какие данные собираются, цели, сроки и права участников.">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" as="font" href="./fonts/Unbounded-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./fonts/GolosText-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./extra.css?v=16">
+  <style>
+    html, body {
+      background: var(--bg, #f5f5f7);
+      color: var(--fg, #1d1d1f);
+      overflow-x: clip;
+    }
+
+    .policy-main {
+      padding: clamp(6.75rem, 11vw, 9rem) var(--layout-margin) clamp(4rem, 7vw, 6.5rem);
+      max-width: 68rem;
+      margin: 0 auto;
+    }
+
+    .policy-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid rgba(29, 29, 31, 0.12);
+      margin-bottom: 2.25rem;
+    }
+
+    .policy-hero__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .policy-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1d1d1f;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 29, 31, 0.12);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      transition: transform 0.25s cubic-bezier(.16, 1, .3, 1), background-color 0.25s;
+    }
+
+    .policy-back:hover {
+      background: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .policy-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: "Unbounded", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #14121d;
+      background: #c8ff00;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+    }
+
+    .policy-title {
+      font-family: "Unbounded", "Golos Text", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.85rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      color: #1d1d1f;
+      margin: 0;
+    }
+
+    .policy-lead {
+      font-family: "Golos Text", sans-serif;
+      font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+      line-height: 1.48;
+      font-weight: 500;
+      color: rgba(29, 29, 31, 0.82);
+      max-width: 50rem;
+      margin: 0;
+    }
+
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .policy-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #14121d;
+      border-radius: 999px;
+      padding: 0.5rem 1.05rem;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(.16, 1, .3, 1), background-color 0.25s;
+    }
+
+    .policy-contact-pill:hover {
+      background: #272238;
+      transform: translateY(-1px);
+    }
+
+    .policy-contact-pill__dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #c8ff00;
+      display: inline-block;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    @media (width <= 860px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .policy-card {
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 31, 0.09);
+      border-radius: 1.35rem;
+      padding: 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.03);
+    }
+
+    .policy-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .policy-card__head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .policy-card__num {
+      font-family: "Unbounded", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #632dff;
+      background: rgba(99, 45, 255, 0.10);
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .policy-card__title {
+      font-family: "Unbounded", "Golos Text", sans-serif;
+      font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: #1d1d1f;
+      margin: 0;
+    }
+
+    .policy-card p {
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.52;
+      color: rgba(29, 29, 31, 0.84);
+      margin: 0;
+    }
+
+    .policy-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #1d1d1f;
+      font-weight: 500;
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.52em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: #632dff;
+    }
+
+    .policy-note {
+      margin-top: 0.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.85rem;
+      background: rgba(29, 29, 31, 0.045);
+      border-left: 3px solid #14121d;
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(29, 29, 31, 0.82);
+    }
+
+    .policy-bottom-cta {
+      margin-top: 2rem;
+      background: #14121d;
+      color: #ffffff;
+      border-radius: 1.5rem;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .policy-bottom-cta__copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      max-width: 36rem;
+    }
+
+    .policy-bottom-cta__title {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .policy-bottom-cta__text {
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0;
+    }
+
+    .policy-bottom-cta__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .policy-btn-lime {
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #14121d;
+      background: #c8ff00;
+      border-radius: 999px;
+      padding: 0.7rem 1.3rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.25s cubic-bezier(.16, 1, .3, 1), background-color 0.25s;
+    }
+
+    .policy-btn-lime:hover {
+      background: #b9f200;
+      transform: translateY(-1px);
+    }
+
+    .policy-btn-outline {
+      font-family: "Golos Text", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.68rem 1.2rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .policy-btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div id="__nuxt">
+    <!-- Floating Navbar -->
+    <header class="app-nav app-nav--active" data-v-a799f99b="">
+      <div class="app-nav__bar" data-v-a799f99b="">
+        <a href="./index.html" class="app-nav__logo" aria-label="DomoFone — НейроИнтенсивы, на главную" data-v-a799f99b="">
+          <span class="brand-nav-lockup app-nav__lockup" data-v-a799f99b="">
+            <img class="brand-nav-domofone-img" src="./assets/logo-domofone-inverted.png" alt="DOMOFONE">
+            <img class="brand-nav-neuro" src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы">
+          </span>
+          <img class="brand-nav-domofone-img brand-nav-domofone-img--mark app-nav__mark" src="./assets/logo-domofone-inverted.png" alt="DOMOFONE" data-v-a799f99b="">
+        </a>
+
+        <nav class="app-nav__links" aria-label="Разделы" data-v-a799f99b="">
+          <a href="./index.html#library" class="app-link app-nav__link" data-v-a799f99b=""><span class="app-link__text">Направления</span></a>
+          <a href="./index.html#how-it-works" class="app-link app-nav__link" data-v-a799f99b=""><span class="app-link__text">Модель</span></a>
+          <a href="./index.html#mcp" class="app-link app-nav__link" data-v-a799f99b=""><span class="app-link__text">План</span></a>
+          <a href="./index.html#pricing" class="app-link app-nav__link" data-v-a799f99b=""><span class="app-link__text">Участие</span></a>
+          <a href="https://нейроинтенсивы.домофонъ.рф/данные" aria-current="page" class="app-link app-nav__link" data-v-a799f99b=""><span class="app-link__text">Политика</span></a>
+        </nav>
+
+        <div class="app-nav__right" data-v-a799f99b="">
+          <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-link app-nav__sign-in" data-v-a799f99b=""><span class="app-link__text">домофонъ.рф</span></a>
+          <a href="https://forms.yandex.ru/u/6b27a7e3902902fd8dab7512" rel="noopener noreferrer" target="_blank" class="app-button app-button--primary app-button--m" data-v-a799f99b="" data-v-db62c44e="">
+            <span class="app-button__skin" aria-hidden="true" data-v-db62c44e=""></span>
+            <span class="app-button__frame" data-v-db62c44e="">
+              <span class="app-button__content" data-v-db62c44e="">
+                <span class="app-button__label" data-v-db62c44e="">Подать заявку</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="policy-main">
+      <section class="policy-hero">
+        <div class="policy-hero__top">
+          <a href="./index.html" class="policy-back">← Вернуться на главную</a>
+          <span class="policy-tag">НейроИнтенсивы. Межсезонье</span>
+        </div>
+
+        <h1 class="policy-title">Политика конфиденциальности</h1>
+
+        <p class="policy-lead">
+          Настоящая Политика конфиденциальности описывает, как организаторы проекта «НейроИнтенсивы. Межсезонье» (далее — «Организаторы») обрабатывают и защищают данные участников подачи заявок.
+        </p>
+
+        <div class="policy-meta">
+          <a href="mailto:domofone.media@gmail.com" class="policy-contact-pill">
+            <span class="policy-contact-pill__dot" aria-hidden="true"></span>
+            domofone.media@gmail.com
+          </a>
+        </div>
+      </section>
+
+      <section class="policy-grid" aria-label="Положения политики конфиденциальности">
+        <!-- 1. Какие данные мы собираем -->
+        <article class="policy-card policy-card--wide">
+          <div class="policy-card__head">
+            <span class="policy-card__num">01</span>
+            <h2 class="policy-card__title">Какие данные мы собираем</h2>
+          </div>
+          <p>Мы собираем только минимально необходимый набор данных:</p>
+          <ul class="policy-list">
+            <li>уникальный никнейм;</li>
+            <li>возраст (количество полных лет);</li>
+            <li>партнёр, от которого подаётся заявка;</li>
+            <li>отметка о постоянном проживании в Черняховске;</li>
+            <li>файл с эссе;</li>
+            <li>контакт для связи (Telegram, VK или email) — только по желанию участника.</li>
+          </ul>
+          <div class="policy-note">
+            Мы не собираем ФИО, номера телефонов, паспортные данные и иную информацию, позволяющую установить личность, если участник не указал её добровольно.
+          </div>
+        </article>
+
+        <!-- 2. Цель обработки данных -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">02</span>
+            <h2 class="policy-card__title">Цель обработки данных</h2>
+          </div>
+          <p>Данные используются исключительно для:</p>
+          <ul class="policy-list">
+            <li>проведения отбора участников;</li>
+            <li>публикации результатов отбора;</li>
+            <li>связи с отобранными участниками для дальнейшего оформления участия.</li>
+          </ul>
+        </article>
+
+        <!-- 3. Правовые основания -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">03</span>
+            <h2 class="policy-card__title">Правовые основания</h2>
+          </div>
+          <p>Обработка осуществляется на основании добровольного согласия участника, которое он подтверждает при отправке формы.</p>
+        </article>
+
+        <!-- 4. Передача третьим лицам -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">04</span>
+            <h2 class="policy-card__title">Передача третьим лицам</h2>
+          </div>
+          <p>Организаторы не передают данные третьим лицам, за исключением случаев, предусмотренных законодательством Российской Федерации.</p>
+        </article>
+
+        <!-- 5. Срок хранения -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">05</span>
+            <h2 class="policy-card__title">Срок хранения</h2>
+          </div>
+          <p>Данные хранятся до завершения отбора и публикации результатов, после чего удаляются, если иное не требуется для оформления участия.</p>
+        </article>
+
+        <!-- 6. Права участников -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">06</span>
+            <h2 class="policy-card__title">Права участников</h2>
+          </div>
+          <p>Участник вправе:</p>
+          <ul class="policy-list">
+            <li>запросить информацию о том, какие его данные обрабатываются;</li>
+            <li>отозвать согласие на обработку данных;</li>
+            <li>потребовать удаления своих данных.</li>
+          </ul>
+          <p>Для этого достаточно связаться с Организаторами через указанные контакты.</p>
+        </article>
+
+        <!-- 7. Защита данных -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">07</span>
+            <h2 class="policy-card__title">Защита данных</h2>
+          </div>
+          <p>Организаторы принимают разумные меры для защиты данных от несанкционированного доступа. Доступ к ответам формы имеют только уполномоченные представители команды.</p>
+        </article>
+
+        <!-- 8. Случайные личные данные в эссе -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">08</span>
+            <h2 class="policy-card__title">Случайные личные данные в эссе</h2>
+          </div>
+          <p>Если участник случайно указал в тексте эссе ФИО, телефон, email или иные личные данные, он может сообщить об этом Организаторам — такие данные будут удалены.</p>
+        </article>
+
+        <!-- 9. Согласие -->
+        <article class="policy-card">
+          <div class="policy-card__head">
+            <span class="policy-card__num">09</span>
+            <h2 class="policy-card__title">Согласие</h2>
+          </div>
+          <p>Отправляя форму, участник подтверждает, что ознакомлен с настоящей Политикой и даёт согласие на обработку своих данных в указанных целях.</p>
+        </article>
+      </section>
+
+      <section class="policy-bottom-cta" aria-label="Связаться с организаторами">
+        <div class="policy-bottom-cta__copy">
+          <h2 class="policy-bottom-cta__title">Вопросы, отзыв согласия или удаление данных</h2>
+          <p class="policy-bottom-cta__text">Напишите команде организаторов проекта «НейроИнтенсивы. Межсезонье» на электронную почту.</p>
+        </div>
+        <div class="policy-bottom-cta__actions">
+          <a href="mailto:domofone.media@gmail.com" class="policy-btn-lime">domofone.media@gmail.com</a>
+          <a href="./index.html" class="policy-btn-outline">На главную →</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Matching Footer -->
+    <footer class="app-footer" data-v-12c0fe59="">
+      <div class="app-footer__top" data-v-12c0fe59="">
+        <div class="app-footer__brand" data-v-12c0fe59="">
+          <p class="app-footer__line" data-v-12c0fe59="">Креативные медиа<br>для молодёжи</p>
+          <a href="mailto:domofone.media@gmail.com" class="app-link app-footer__mail" data-v-12c0fe59="">
+            <span class="app-link__label app-link__label--line">domofone.media@gmail.com</span>
+          </a>
+          <div class="app-footer__partners">
+            <span class="app-footer__partner-pill"><img src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы"></span>
+            <span class="app-footer__partner-pill"><img src="./assets/logo-domofone-inverted.png" alt="DOMOFONE"></span>
+            <span class="app-footer__partner-pill app-footer__partner-pill--tvoe"><img src="./assets/logo-tvoe-mesto.png" alt="Твоё место"></span>
+            <span class="app-footer__partner-pill app-footer__partner-pill--cmc"><img src="./assets/logo-cmc.png" alt="Черняховский молодёжный центр"></span>
+          </div>
+        </div>
+        <nav class="app-footer__links" aria-label="Нижняя навигация" data-v-12c0fe59="">
+          <div class="app-footer__pages" data-v-12c0fe59="">
+            <div class="app-footer__column" data-v-12c0fe59="">
+              <span class="app-footer__title" data-v-12c0fe59="">Проект</span>
+              <a href="./index.html#library" class="app-link app-footer__link" data-v-12c0fe59="">Направления</a>
+              <a href="./index.html#how-it-works" class="app-link app-footer__link" data-v-12c0fe59="">Модель</a>
+              <a href="./index.html#mcp" class="app-link app-footer__link" data-v-12c0fe59="">Дорожная карта</a>
+              <a href="./index.html#pricing" class="app-link app-footer__link" data-v-12c0fe59="">Участие</a>
+              <a href="./index.html#contact" class="app-link app-footer__link" data-v-12c0fe59="">Контакты</a>
+            </div>
+            <div class="app-footer__column" data-v-12c0fe59="">
+              <span class="app-footer__title" data-v-12c0fe59="">Документы</span>
+              <a href="https://нейроинтенсивы.домофонъ.рф/данные" class="app-link app-footer__link" data-v-12c0fe59="">Политика конфиденциальности</a>
+              <a href="https://домофонъ.рф" rel="noopener noreferrer" target="_blank" class="app-link app-footer__link" data-v-12c0fe59="">Портал домофонъ.рф</a>
+              <a href="mailto:domofone.media@gmail.com" class="app-link app-footer__link" data-v-12c0fe59="">domofone.media@gmail.com</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="app-footer__sign" data-v-12c0fe59="">
+        <div class="app-footer__domofone-lockup">
+          <img class="app-footer__domofone-img" src="./assets/logo-domofone-tight.png" alt="DOMOFONE">
+          <img class="app-footer__neuro-img" src="./assets/logo-neuro-tight.png" alt="НейроИнтенсивы">
+        </div>
+        <div class="app-footer__bottom" data-v-12c0fe59="">
+          <span class="app-footer__small" data-v-12c0fe59="">© 2026 DomoFone · «НейроИнтенсивы»</span>
+          <span class="app-footer__credit" data-v-12c0fe59="">сайт проекта <a class="app-footer__studio" target="_blank" rel="noopener noreferrer" href="https://домофонъ.рф" data-v-12c0fe59="">домофонъ.рф</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
